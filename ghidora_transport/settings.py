@@ -46,6 +46,9 @@ CSRF_TRUSTED_ORIGINS = [
     'https://*.ngrok-free.dev',
     'https://*.ngrok-free.app',
     'https://*.ngrok.io',
+    'https://pikupwala.com',
+    'https://www.pikupwala.com',
+    'https://pikup.wala.com',
 ]
 
 # Disable cookie secure enforcement & set SameSite Lax for local dev / ngrok HTTP
@@ -88,6 +91,7 @@ SITE_ID = 1  # Required by django.contrib.sites / allauth
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'ghidora_transport.middleware.PickupwalaDomainMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -309,8 +313,11 @@ CSRF_TRUSTED_ORIGINS = [
     'https://*.onrender.com',
     'https://*.ngrok-free.app',
     'https://*.ngrok.io',
+    'https://pikupwala.com',
+    'https://www.pikupwala.com',
+    'https://pikup.wala.com',
 ]
 CSRF_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SAMESITE = 'Lax'
 
-
+
