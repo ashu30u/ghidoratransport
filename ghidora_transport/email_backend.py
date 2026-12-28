@@ -21,12 +21,8 @@ class BrevoHTTPEmailBackend(BaseEmailBackend):
         sent_count = 0
         for msg in email_messages:
             try:
-                from_email = msg.from_email or "ghidoratransport@gmail.com"
                 sender_name = "Ghidora Transport"
-                sender_addr = from_email
-                if "<" in from_email and ">" in from_email:
-                    sender_name = from_email.split("<", 1)[0].strip() or sender_name
-                    sender_addr = from_email.split("<", 1)[1].split(">", 1)[0].strip()
+                sender_addr = os.environ.get("BREVO_SENDER_EMAIL", "dmtamit789@gmail.com").strip()
 
                 to_list = [{"email": addr} for addr in (msg.to or []) if addr]
                 if not to_list:
