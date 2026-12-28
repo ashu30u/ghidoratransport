@@ -223,8 +223,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # ================================
 if os.environ.get('BREVO_API_KEY'):
     EMAIL_BACKEND = 'ghidora_transport.email_backend.BrevoHTTPEmailBackend'
+    DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Ghidora Transport <dmtamit789@gmail.com>')
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    DEFAULT_FROM_EMAIL = 'Ghidora Transport <ghidoratransport@gmail.com>'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
