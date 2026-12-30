@@ -20,6 +20,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     # App Routing
+    path('track/', RedirectView.as_view(url='/status/', permanent=False), name='track_redirect'),
     path('', include('booking.urls')),
     path('', include('drivers.urls')),
     path('', include('chatbot.urls')),
